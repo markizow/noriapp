@@ -1,0 +1,10 @@
+name: ping
+on:
+  schedule: [{ cron: '*/10 * * * *' }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { SERVER_URL: '${{ vars.SERVER_URL }}' }
+        run: curl -fsS --retry 3 --max-time 90 "${SERVER_URL/#wss:/https:}/health"
