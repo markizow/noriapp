@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { randomBytes, scryptSync, timingSafeEqual, createHash, createCipheriv, createDecipheriv } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 
 // DATABASE_URL → PostgreSQL, иначе локальный файл SQLite
@@ -19,6 +19,24 @@ async function openDb(file) {
   await q('create table if not exists queue_v2(sender text, id text, recipient text, body text, at bigint, primary key(sender,id,recipient))');
   return q;
 }
+// Шифрование данных в базе (AES-256-GCM). Ключ задаётся только в переменных сервера, не в коде.
+const KEY = process.env.DATA_KEY && createHash('sha256').update(process.env.DATA_KEY).digest();
+function enc(text, aad) {
+  if (!KEY) return text;
+  const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', KEY, iv);
+  c.setAAD(Buffer.from(aad));
+  const data = Buffer.concat([c.update(text, 'utf8'), c.final()]);
+  return 'enc1:' + Buffer.concat([iv, c.getAuthTag(), data]).toString('base64');
+}
+// старые незашифрованные записи читаются как есть; при неверном ключе → null
+function dec(text, aad) {
+  if (!text.startsWith('enc1:')) return text;
+  try {
+    const b = Buffer.from(text.slice(5), 'base64'), d = createDecipheriv('aes-256-gcm', KEY, b.subarray(0, 12), { authTagLength: 16 });
+    d.setAAD(Buffer.from(aad)); d.setAuthTag(b.subarray(12, 28));
+    return Buffer.concat([d.update(b.subarray(28)), d.final()]).toString();
+  } catch { console.error('decrypt failed: check DATA_KEY'); return null; }
+}
 const hash = (auth, pepper) => scryptSync(auth, pepper, 32).toString('base64');
 const clean = p => ({
   nick: String(p?.nick || '').slice(0, 40), bio: String(p?.bio || '').slice(0, 200), birthday: String(p?.birthday || '').slice(0, 10),
@@ -26,6 +44,7 @@ const clean = p => ({
 });
 
 export function start(port = 8080, file = 'nori.db', host) {
+  if (process.env.DATABASE_URL && String(process.env.DATA_KEY || '').length < 32) throw Error('Задайте DATA_KEY (не короче 32 символов) в переменных сервера');
   const ready = openDb(file);
   ready.catch(e => { console.error(e); process.exitCode = 1; });
   const q = async (...a) => (await ready)(...a);
@@ -33,6 +52,7 @@ export function start(port = 8080, file = 'nori.db', host) {
   const user = n => one('select * from users_v2 where name=?', n);
   const online = new Map(), hits = new Map();
   const push = (ws, m) => ws.send(JSON.stringify({ push: 'msg', from: m.sender, id: m.id, body: m.body }));
+  const stored = x => { const body = dec(x.body, 'msg:' + x.recipient); if (body !== null) push(online.get(x.recipient), { ...x, body }); };
   // /health не трогает базу, чтобы пинг не будил Neon
   const server = http.createServer((req, res) => res.end('ok'));
   const wss = new WebSocketServer({ server, maxPayload: 65536 });
@@ -68,19 +88,19 @@ export function start(port = 8080, file = 'nori.db', host) {
           } else if (!u || !timingSafeEqual(Buffer.from(hash(m.auth, u.pepper)), Buffer.from(u.hash))) return reply({ error: 'auth' });
           online.get(m.name)?.close(4000);
           me = m.name; online.set(me, ws); reply({});
-          return (await q('select * from queue_v2 where recipient=? order by at', me)).rows.forEach(x => push(ws, x));
+          return (await q('select * from queue_v2 where recipient=? order by at', me)).rows.forEach(stored);
         }
         if (!me || online.get(me) !== ws) return reply({ error: 'auth' });
         if (m.op === 'info') {
           const u = await user(m.name);
-          return reply(u ? { pub: u.pub, profile: JSON.parse(u.profile), online: online.has(m.name) } : { error: 'nouser' });
+          return reply(u ? { pub: u.pub, profile: JSON.parse(dec(u.profile, 'profile:' + m.name) || '{}'), online: online.has(m.name) } : { error: 'nouser' });
         }
-        if (m.op === 'profile') await q('update users_v2 set profile=? where name=?', JSON.stringify(clean(m.profile)), me);
+        if (m.op === 'profile') await q('update users_v2 set profile=? where name=?', enc(JSON.stringify(clean(m.profile)), 'profile:' + me), me);
         if (m.op === 'send') {
           if (String(m.body).length > 40000 || String(m.id).length > 40) return reply({ error: 'bad' });
           if (!await user(m.to)) return reply({ error: 'nouser' });
           if (Number((await one('select count(*) c from queue_v2 where sender=? and recipient=?', me, m.to)).c) >= 500) return reply({ error: 'full' });
-          const r = await q('insert into queue_v2 values(?,?,?,?,?) on conflict do nothing', me, m.id, m.to, m.body, Date.now());
+          const r = await q('insert into queue_v2 values(?,?,?,?,?) on conflict do nothing', me, m.id, m.to, enc(String(m.body), 'msg:' + m.to), Date.now());
           const peer = online.get(m.to);
           if (r.rowCount && peer) push(peer, { sender: me, id: m.id, body: m.body });
         }

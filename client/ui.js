@@ -1,8 +1,8 @@
 import { connect } from './core.js';
 const L = {
-  ru: 'Чаты|Настройки|Контакты|Поиск|Добавить контакт|Имя пользователя|Пароль (от 10 знаков)|Адрес сервера|Войти|Регистрация|Пароль восстановить нельзя|Сообщение|Отправить|Закрепить|Заблокировать|Удалить чат|Удалить у себя|Удалить у обоих|Отмена|Выйти|Код безопасности|Не удалось расшифровать: проверьте собеседника|Ошибка|Добавить|Без forward secrecy: не для критичных секретов|Сменить язык|Повторите пароль|Пароли не совпадают|Неверное имя или пароль|Это имя занято|Имя: 3–32 символа, a–z, 0–9, _|Пароль слишком короткий|Нет соединения|Слишком много попыток, подождите минуту|Такого пользователя нет|Выберите, с кем хотите поболтать <3|Доступно обновление|Обновить|У вас последняя версия|Позвонить|Поиск в чате|в сети|не в сети|Мой профиль|Никнейм|О себе|День рождения|Аватар|Сохранить|В контакты|Убрать из контактов|Отметить проверенным|✓ Проверен|Очистить чат|Принять|Завершить|Звонок',
-  be: 'Чаты|Налады|Кантакты|Пошук|Дадаць кантакт|Імя карыстальніка|Пароль (ад 10 знакаў)|Адрас сервера|Увайсці|Рэгістрацыя|Пароль аднавіць нельга|Паведамленне|Даслаць|Замацаваць|Заблакіраваць|Выдаліць чат|Выдаліць у сябе|Выдаліць у абодвух|Скасаваць|Выйсці|Код бяспекі|Не ўдалося расшыфраваць: праверце суразмоўцу|Памылка|Дадаць|Без forward secrecy: не для крытычных сакрэтаў|Змяніць мову|Паўтарыце пароль|Паролі не супадаюць|Няправільнае імя ці пароль|Гэта імя занята|Імя: 3–32 сімвалы, a–z, 0–9, _|Пароль занадта кароткі|Няма злучэння|Занадта шмат спроб, пачакайце хвіліну|Такога карыстальніка няма|Выберыце, з кім хочаце пагаварыць <3|Даступна абнаўленне|Абнавіць|У вас апошняя версія|Патэлефанаваць|Пошук у чаце|у сетцы|не ў сетцы|Мой профіль|Нікнэйм|Пра сябе|Дзень нараджэння|Аватар|Захаваць|У кантакты|Прыбраць з кантактаў|Пазначыць правераным|✓ Правераны|Ачысціць чат|Прыняць|Завяршыць|Званок',
-  en: 'Chats|Settings|Contacts|Search|Add contact|Username|Password (10+ characters)|Server address|Sign in|Register|The password cannot be recovered|Message|Send|Pin|Block|Delete chat|Delete for me|Delete for both|Cancel|Sign out|Safety number|Cannot decrypt: verify this contact|Error|Add|No forward secrecy: not for critical secrets|Change language|Repeat password|Passwords do not match|Wrong name or password|This name is taken|Name: 3–32 characters, a–z, 0–9, _|Password is too short|No connection|Too many attempts, wait a minute|No such user|Choose who you want to chat with <3|Update available|Update|You are up to date|Call|Search in chat|online|offline|My profile|Nickname|About|Birthday|Avatar|Save|Add to contacts|Remove from contacts|Mark as verified|✓ Verified|Clear chat|Accept|End|Call',
+  ru: 'Чаты|Настройки|Контакты|Поиск|Добавить контакт|Имя пользователя|Пароль|Адрес сервера|Войти|Регистрация|Пароль восстановить нельзя|Сообщение|Отправить|Закрепить|Заблокировать|Удалить чат|Удалить у себя|Удалить у обоих|Отмена|Выйти|Код безопасности|Не удалось расшифровать: проверьте собеседника|Ошибка|Добавить|Без forward secrecy: не для критичных секретов|Сменить язык|Повторите пароль|Пароли не совпадают|Неверное имя или пароль|Это имя занято|Имя: 3–32 символа, a–z, 0–9, _|Пароль слишком короткий (минимум 10 знаков)|Нет соединения|Слишком много попыток, подождите минуту|Такого пользователя нет|Выберите, с кем хотите поболтать <3|Доступно обновление|Обновить|У вас последняя версия|Позвонить|Поиск в чате|в сети|не в сети|Мой профиль|Никнейм|О себе|День рождения|Аватар|Сохранить|В контакты|Убрать из контактов|Отметить проверенным|✓ Проверен|Очистить чат|Принять|Завершить|Звонок',
+  be: 'Чаты|Налады|Кантакты|Пошук|Дадаць кантакт|Імя карыстальніка|Пароль|Адрас сервера|Увайсці|Рэгістрацыя|Пароль аднавіць нельга|Паведамленне|Даслаць|Замацаваць|Заблакіраваць|Выдаліць чат|Выдаліць у сябе|Выдаліць у абодвух|Скасаваць|Выйсці|Код бяспекі|Не ўдалося расшыфраваць: праверце суразмоўцу|Памылка|Дадаць|Без forward secrecy: не для крытычных сакрэтаў|Змяніць мову|Паўтарыце пароль|Паролі не супадаюць|Няправільнае імя ці пароль|Гэта імя занята|Імя: 3–32 сімвалы, a–z, 0–9, _|Пароль занадта кароткі (мінімум 10 знакаў)|Няма злучэння|Занадта шмат спроб, пачакайце хвіліну|Такога карыстальніка няма|Выберыце, з кім хочаце пагаварыць <3|Даступна абнаўленне|Абнавіць|У вас апошняя версія|Патэлефанаваць|Пошук у чаце|у сетцы|не ў сетцы|Мой профіль|Нікнэйм|Пра сябе|Дзень нараджэння|Аватар|Захаваць|У кантакты|Прыбраць з кантактаў|Пазначыць правераным|✓ Правераны|Ачысціць чат|Прыняць|Завяршыць|Званок',
+  en: 'Chats|Settings|Contacts|Search|Add contact|Username|Password|Server address|Sign in|Register|The password cannot be recovered|Message|Send|Pin|Block|Delete chat|Delete for me|Delete for both|Cancel|Sign out|Safety number|Cannot decrypt: verify this contact|Error|Add|No forward secrecy: not for critical secrets|Change language|Repeat password|Passwords do not match|Wrong name or password|This name is taken|Name: 3–32 characters, a–z, 0–9, _|Password is too short (10 characters minimum)|No connection|Too many attempts, wait a minute|No such user|Choose who you want to chat with <3|Update available|Update|You are up to date|Call|Search in chat|online|offline|My profile|Nickname|About|Birthday|Avatar|Save|Add to contacts|Remove from contacts|Mark as verified|✓ Verified|Clear chat|Accept|End|Call',
 };
 const K = 'chats settings contacts search addc user pass server login reg lost msg send pin block del me both cancel out safety warn err add nofs lchange rep mism auth taken name short net rate nouser pick upd doupd latest call find online offline me nick bio bday ava save addct rmct verify verified clear accept end ring'.split(' ');
 let lang = localStorage.lang || '', app, tab = 'chats', cur, t, drafts = {};
@@ -18,7 +18,7 @@ const server = new URLSearchParams(location.search).get('server');
 const close = () => document.querySelectorAll('.veil,.menu').forEach(e => e.remove());
 function modal(...kids) {
   close();
-  root.append($('div', { className: 'veil', onmousedown: e => e.target.className === 'veil' && close() }, $('div', { className: 'modal' }, kids)));
+  root.append($('div', { className: 'veil', onmousedown: e => { if (e.target.className === 'veil') close(); } }, $('div', { className: 'modal' }, kids)));
 }
 const alertBox = s => modal($('p', { textContent: s }), btn('OK', close));
 const langs = () => $('div', { className: 'row' }, Object.keys(L).map(l => btn(l.toUpperCase(), () => { localStorage.lang = lang = l; render(); })));
@@ -31,7 +31,6 @@ function login() {
   let reg = false;
   const user = $('input', { placeholder: t.user }), pass = $('input', { placeholder: t.pass, type: 'password' });
   const rep = $('input', { placeholder: t.rep, type: 'password', hidden: true });
-  const note = $('small', { textContent: t.lost, hidden: true });
   const go = async () => {
     if (submit.disabled) return;
     submit.disabled = true;
@@ -42,11 +41,11 @@ function login() {
     } catch (e) { submit.disabled = false; fail(e); }
   };
   const submit = btn(t.login, go, 'main');
-  const mode = r => { reg = r; rep.hidden = note.hidden = !r; submit.textContent = r ? t.reg : t.login; tabs.forEach((x, i) => x.className = i === +r ? 'on' : ''); };
+  const mode = r => { reg = r; rep.hidden = !r; submit.textContent = r ? t.reg : t.login; tabs.forEach((x, i) => x.className = i === +r ? 'on' : ''); };
   const tabs = [btn(t.login, () => mode(false), 'on'), btn(t.reg, () => mode(true))];
-  return $('div', { className: 'card', onkeydown: e => e.key === 'Enter' && e.target.tagName === 'INPUT' && go() },
-    $('h1', { textContent: 'Nori' }), $('div', { className: 'row seg' }, tabs), user, pass, rep, note, submit,
-    $('small', { textContent: t.nofs }), btn(t.lchange, () => { lang = ''; render(); }, 'link'));
+  return $('div', { className: 'card', onkeydown: e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') go(); } },
+    $('h1', { textContent: 'Nori' }), $('div', { className: 'row seg' }, tabs), user, pass, rep, submit,
+    btn(t.lchange, () => { lang = ''; render(); }, 'link'));
 }
 let creds, offline, finding = null, call, pc, stream, upd = {};
 const infos = {}, audio = new Audio(); audio.autoplay = true;
@@ -195,7 +194,7 @@ function chat() {
     drafts[name] = input.value = '';
     try { await app.send(name, text); } catch (e) { drafts[name] = text; render(); fail(e); }
   };
-  input.onkeydown = e => e.key === 'Enter' && !e.isComposing && send();
+  input.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) send(); };
   const bubbles = c.msgs.map(m => $('p', { className: m.mine ? 'mine' : '', textContent: m.text }));
   const filter = () => bubbles.forEach(b => b.hidden = !!finding && !b.textContent.toLowerCase().includes(finding.toLowerCase()));
   const find = $('input', { id: 'find', placeholder: t.find, value: finding || '', oninput: () => { finding = find.value; filter(); } });
