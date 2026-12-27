@@ -1,0 +1,14 @@
+appId: app.nori.desktop
+productName: Nori
+electronVersion: 45.8.2
+npmRebuild: false
+directories: { app: client/app, output: release }
+files: ["**/*"]
+win: { target: nsis }
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  displayLanguageSelector: true
+  installerLanguages: [ru_RU, be_BY, en_US]
+  artifactName: Nori-Setup-${version}.exe
+publish: { provider: github, releaseType: release }
